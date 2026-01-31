@@ -1,4 +1,4 @@
-# ExpoWiz Agents MCP - Improvements Summary
+# Tezi Web Dev MCP - Improvements Summary
 
 ## Overview of Changes
 
@@ -94,7 +94,7 @@ orchestrator: {
 
 **New Tool:**
 ```typescript
-server.tool("expowiz_orchestrator", 
+server.tool("tezi_orchestrator", 
   "Workflow orchestrator that analyzes feature requests and coordinates multiple specialized agents",
   ...
 );
@@ -109,7 +109,7 @@ server.tool("expowiz_orchestrator",
 
 **Example Usage:**
 ```
-Use expowiz_orchestrator to build a lead management feature with offline support
+Use tezi_orchestrator to build a lead management feature with offline support
 ```
 
 ---
@@ -225,8 +225,8 @@ server.tool("qa_engineer", ...)
 server.tool("architect", ...)
 
 // After: Prefixed with service name (MCP best practice)
-server.tool("expowiz_qa_engineer", ...)
-server.tool("expowiz_architect", ...)
+server.tool("tezi_qa_engineer", ...)
+server.tool("tezi_architect", ...)
 ```
 
 **Error Handling:**
@@ -290,14 +290,14 @@ interface WorkflowStep {
 ### 10. ✅ New MCP Tools
 
 **Added Tools:**
-1. `expowiz_orchestrator` - Automatic workflow planning and execution
-2. `expowiz_execute_workflow` - Custom workflow execution
-3. `expowiz_designer` - UI/UX design agent
-4. `expowiz_get_agent_skills` - View learned skills
+1. `tezi_orchestrator` - Automatic workflow planning and execution
+2. `tezi_execute_workflow` - Custom workflow execution
+3. `tezi_designer` - UI/UX design agent
+4. `tezi_get_agent_skills` - View learned skills
 5. Improved all existing agent tools with better error handling
 
 **Tool Features:**
-- Descriptive names with `expowiz_` prefix
+- Descriptive names with `tezi_` prefix
 - Comprehensive parameter documentation
 - Error handling with helpful messages
 - Structured responses
@@ -332,7 +332,7 @@ const CONFIG = {
 ### 12. ✅ Comprehensive Documentation
 
 **Added Files:**
-1. `EXPOWIZ_MCP_GUIDE.md` - Complete guide (50+ pages)
+1. `TEZI_WEB_DEV_MCP_GUIDE.md` - Complete guide (50+ pages)
 2. `QUICK_START.md` - 5-minute setup guide
 3. `package.json` - Dependencies and scripts
 4. `tsconfig.json` - TypeScript configuration
@@ -353,7 +353,7 @@ const CONFIG = {
 ### Tool Access Flow
 
 1. **User Request** → Claude Code
-2. **Claude Code** calls `expowiz_orchestrator` MCP tool
+2. **Claude Code** calls `tezi_orchestrator` MCP tool
 3. **Orchestrator Agent** (running via Claude API):
    - Has access to ALL other MCP servers (Playwright, filesystem, etc.)
    - Receives system prompt with instructions
@@ -372,7 +372,7 @@ const CONFIG = {
 ```
 User: "Build a todo app with offline support"
   ↓
-expowiz_orchestrator called
+tezi_orchestrator called
   ↓
 Orchestrator analyzes and creates plan:
   [designer → architect → developer → qa_engineer]
@@ -513,7 +513,7 @@ result: result.slice(0, 1000),
    ```
 
 4. **Update Claude Desktop config** to include:
-   - expowiz-agents MCP
+   - tezi-web-dev MCP
    - playwright MCP
    - filesystem MCP (optional but recommended)
 
@@ -521,7 +521,7 @@ result: result.slice(0, 1000),
 
 6. **Test:**
    ```
-   Use expowiz_orchestrator to build a simple counter component
+   Use tezi_orchestrator to build a simple counter component
    ```
 
 ---
@@ -582,7 +582,7 @@ result: result.slice(0, 1000),
 ## Questions?
 
 Refer to:
-- `EXPOWIZ_MCP_GUIDE.md` - Complete documentation
+- `TEZI_WEB_DEV_MCP_GUIDE.md` - Complete documentation
 - `QUICK_START.md` - Quick setup
 - Agent system prompts - See what each agent can do
 - Tool definitions - See all available MCP tools

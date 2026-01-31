@@ -1,8 +1,9 @@
-// expowiz-agents-mcp/src/index.ts
+// tezi-web-dev-mcp/src/index.ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import Anthropic from "@anthropic-ai/sdk";
 import Database from "better-sqlite3";
+import { z } from "zod";
 
 // ============================================
 // Configuration & Validation
@@ -119,11 +120,14 @@ class AgentMemory {
       ? stmt.all(agentName, memoryType, limit)
       : stmt.all(agentName, limit);
     
-    return rows.map(row => ({
-      ...row,
-      content: JSON.parse(row.content as string),
-      metadata: row.metadata ? JSON.parse(row.metadata as string) : null
-    }));
+    return rows.map(r => {
+      const row = r as Record<string, any>;
+      return {
+        ...row,
+        content: JSON.parse(row.content as string),
+        metadata: row.metadata ? JSON.parse(row.metadata as string) : null
+      };
+    });
   }
   
   logWorkflow(
@@ -154,10 +158,13 @@ class AgentMemory {
       SELECT * FROM workflow_history WHERE workflow_id = ? ORDER BY created_at ASC
     `);
     
-    return stmt.all(workflowId).map(row => ({
-      ...row,
-      result: row.result ? JSON.parse(row.result as string) : null
-    }));
+    return stmt.all(workflowId).map(r => {
+      const row = r as Record<string, any>;
+      return {
+        ...row,
+        result: row.result ? JSON.parse(row.result as string) : null
+      };
+    });
   }
   
   storeSkill(agentName: string, skillName: string, code: string, description: string) {
@@ -522,7 +529,7 @@ class AgentInvoker {
     
     // Add memory context
     if (agentMemory.length > 0) {
-      enhancedPrompt += `\n\n## Previous Context:\n${agentMemory.map(m => 
+      enhancedPrompt += `\n\n## Previous Context:\n${agentMemory.map((m: any) =>
         `- ${m.memory_type}: ${JSON.stringify(m.content).slice(0, 200)}...`
       ).join('\n')}`;
     }
@@ -557,15 +564,15 @@ class AgentInvoker {
         max_tokens: config.maxTokens,
         system: config.systemPrompt,
         messages,
-        tool_choice: context?.useTools !== false ? config.toolChoice : undefined,
+        tool_choice: context?.useTools !== false ? { type: "auto" as const } : undefined,
       };
       
       // Note: Tools will be automatically provided by Claude Code's MCP integration
       // We don't need to explicitly define them here - the MCP servers (Playwright, filesystem, etc.)
       // are available to the agent automatically
       
-      const response = await this.anthropic.messages.create(requestParams);
-      
+      const response = await this.anthropic.messages.create(requestParams) as Anthropic.Message;
+
       // Extract text and tool calls
       const textBlocks = response.content.filter(block => block.type === "text");
       const toolCalls = response.content.filter(block => block.type === "tool_use");
@@ -652,7 +659,7 @@ class AgentInvoker {
 const invoker = new AgentInvoker(CONFIG.apiKey!, CONFIG.dbPath);
 
 const server = new McpServer({
-  name: "expowiz-agents-mcp",
+  name: "tezi-web-dev-mcp",
   version: "2.0.0"
 }, {
   capabilities: {
@@ -666,21 +673,11 @@ const server = new McpServer({
 
 // Individual Agent Tools
 server.tool(
-  "expowiz_qa_engineer",
+  "tezi_qa_engineer",
   "QA Engineer agent for testing, bug reproduction, and test automation. Has access to Playwright for browser automation.",
   {
-    type: "object",
-    properties: {
-      task: { 
-        type: "string", 
-        description: "Testing task to perform (e.g., 'Write Playwright tests for the lead saving flow with offline scenarios')" 
-      },
-      workflowId: { 
-        type: "string", 
-        description: "Optional workflow ID to link related tasks" 
-      }
-    },
-    required: ["task"]
+    task: z.string().describe("Testing task to perform (e.g., 'Write Playwright tests for the lead saving flow with offline scenarios')"),
+    workflowId: z.string().optional().describe("Optional workflow ID to link related tasks")
   },
   async (params: any) => {
     try {
@@ -707,25 +704,12 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_architect",
+  "tezi_architect",
   "Senior Architect agent for system design, architecture review, and technical specifications. Has access to web search.",
   {
-    type: "object",
-    properties: {
-      task: { 
-        type: "string", 
-        description: "Architecture task (e.g., 'Design a robust error handling system for offline sync with retry mechanisms and conflict resolution')" 
-      },
-      bugReport: { 
-        type: "string", 
-        description: "Optional bug report or issue to analyze architecturally" 
-      },
-      workflowId: { 
-        type: "string", 
-        description: "Optional workflow ID" 
-      }
-    },
-    required: ["task"]
+    task: z.string().describe("Architecture task (e.g., 'Design a robust error handling system for offline sync with retry mechanisms and conflict resolution')"),
+    bugReport: z.string().optional().describe("Optional bug report or issue to analyze architecturally"),
+    workflowId: z.string().optional().describe("Optional workflow ID")
   },
   async (params: any) => {
     try {
@@ -757,25 +741,12 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_developer",
+  "tezi_developer",
   "Senior Developer agent for implementation, coding, and bug fixes. Has access to filesystem and bash tools.",
   {
-    type: "object",
-    properties: {
-      task: { 
-        type: "string", 
-        description: "Development task (e.g., 'Implement the offline sync error handling system according to the architect's specification')" 
-      },
-      specification: { 
-        type: "string", 
-        description: "Optional technical specification to implement" 
-      },
-      workflowId: { 
-        type: "string", 
-        description: "Optional workflow ID" 
-      }
-    },
-    required: ["task"]
+    task: z.string().describe("Development task (e.g., 'Implement the offline sync error handling system according to the architect's specification')"),
+    specification: z.string().optional().describe("Optional technical specification to implement"),
+    workflowId: z.string().optional().describe("Optional workflow ID")
   },
   async (params: any) => {
     try {
@@ -807,25 +778,12 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_debugger",
+  "tezi_debugger",
   "Debugger specialist for root cause analysis and bug investigation. Has access to Playwright and filesystem tools.",
   {
-    type: "object",
-    properties: {
-      task: { 
-        type: "string", 
-        description: "Debugging task (e.g., 'Investigate why leads are not syncing after coming back online')" 
-      },
-      symptoms: { 
-        type: "string", 
-        description: "Bug symptoms, error messages, or reproduction steps" 
-      },
-      workflowId: { 
-        type: "string", 
-        description: "Optional workflow ID" 
-      }
-    },
-    required: ["task"]
+    task: z.string().describe("Debugging task (e.g., 'Investigate why leads are not syncing after coming back online')"),
+    symptoms: z.string().optional().describe("Bug symptoms, error messages, or reproduction steps"),
+    workflowId: z.string().optional().describe("Optional workflow ID")
   },
   async (params: any) => {
     try {
@@ -857,21 +815,11 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_integration_specialist",
+  "tezi_integration_specialist",
   "Integration specialist for AI services, APIs, and external systems. Has access to web search.",
   {
-    type: "object",
-    properties: {
-      task: { 
-        type: "string", 
-        description: "Integration task (e.g., 'Design and implement Claude API integration with retry logic and error handling')" 
-      },
-      workflowId: { 
-        type: "string", 
-        description: "Optional workflow ID" 
-      }
-    },
-    required: ["task"]
+    task: z.string().describe("Integration task (e.g., 'Design and implement Claude API integration with retry logic and error handling')"),
+    workflowId: z.string().optional().describe("Optional workflow ID")
   },
   async (params: any) => {
     try {
@@ -898,21 +846,11 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_designer",
+  "tezi_designer",
   "UI/UX Designer agent for component design, styling, and user experience. Creates React components with Tailwind CSS.",
   {
-    type: "object",
-    properties: {
-      task: { 
-        type: "string", 
-        description: "Design task (e.g., 'Design a modern, accessible lead form component with validation states')" 
-      },
-      workflowId: { 
-        type: "string", 
-        description: "Optional workflow ID" 
-      }
-    },
-    required: ["task"]
+    task: z.string().describe("Design task (e.g., 'Design a modern, accessible lead form component with validation states')"),
+    workflowId: z.string().optional().describe("Optional workflow ID")
   },
   async (params: any) => {
     try {
@@ -940,17 +878,10 @@ server.tool(
 
 // Orchestrator Tool
 server.tool(
-  "expowiz_orchestrator",
+  "tezi_orchestrator",
   "Workflow orchestrator that analyzes feature requests and coordinates multiple specialized agents to complete the work.",
   {
-    type: "object",
-    properties: {
-      featureRequest: { 
-        type: "string", 
-        description: "Complete feature request or problem description (e.g., 'Build a lead management feature with offline support, image capture, and AI-powered lead scoring')" 
-      }
-    },
-    required: ["featureRequest"]
+    featureRequest: z.string().describe("Complete feature request or problem description (e.g., 'Build a lead management feature with offline support, image capture, and AI-powered lead scoring')")
   },
   async (params: any) => {
     try {
@@ -1004,32 +935,13 @@ server.tool(
 
 // Execute Custom Workflow
 server.tool(
-  "expowiz_execute_workflow",
+  "tezi_execute_workflow",
   "Execute a custom multi-agent workflow with specific steps. Useful when you want precise control over the agent sequence.",
   {
-    type: "object",
-    properties: {
-      steps: {
-        type: "array",
-        description: "Array of workflow steps",
-        items: {
-          type: "object",
-          properties: {
-            agent: {
-              type: "string",
-              enum: ["qa_engineer", "architect", "developer", "debugger", "integration_specialist", "designer"],
-              description: "Agent to use for this step"
-            },
-            task: {
-              type: "string",
-              description: "Specific task for the agent"
-            }
-          },
-          required: ["agent", "task"]
-        }
-      }
-    },
-    required: ["steps"]
+    steps: z.array(z.object({
+      agent: z.enum(["qa_engineer", "architect", "developer", "debugger", "integration_specialist", "designer"]).describe("Agent to use for this step"),
+      task: z.string().describe("Specific task for the agent")
+    })).describe("Array of workflow steps")
   },
   async (params: any) => {
     try {
@@ -1061,30 +973,13 @@ server.tool(
 
 // Memory Management Tools
 server.tool(
-  "expowiz_store_skill",
+  "tezi_store_skill",
   "Store a reusable skill or code pattern that an agent has learned. This helps agents improve over time.",
   {
-    type: "object",
-    properties: {
-      agentName: { 
-        type: "string",
-        enum: ["qa_engineer", "architect", "developer", "debugger", "integration_specialist", "designer"],
-        description: "Which agent should learn this skill" 
-      },
-      skillName: { 
-        type: "string", 
-        description: "Name of the skill (e.g., 'indexeddb-error-handling')" 
-      },
-      code: { 
-        type: "string", 
-        description: "Code or pattern to remember" 
-      },
-      description: { 
-        type: "string", 
-        description: "What this skill does and when to use it" 
-      }
-    },
-    required: ["agentName", "skillName", "code", "description"]
+    agentName: z.enum(["qa_engineer", "architect", "developer", "debugger", "integration_specialist", "designer"]).describe("Which agent should learn this skill"),
+    skillName: z.string().describe("Name of the skill (e.g., 'indexeddb-error-handling')"),
+    code: z.string().describe("Code or pattern to remember"),
+    description: z.string().describe("What this skill does and when to use it")
   },
   async (params: any) => {
     try {
@@ -1114,17 +1009,10 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_get_workflow_history",
+  "tezi_get_workflow_history",
   "Get the complete history of a workflow execution, including all agent steps, results, and errors.",
   {
-    type: "object",
-    properties: {
-      workflowId: { 
-        type: "string", 
-        description: "Workflow ID to query (format: wf_timestamp)" 
-      }
-    },
-    required: ["workflowId"]
+    workflowId: z.string().describe("Workflow ID to query (format: wf_timestamp)")
   },
   async (params: any) => {
     try {
@@ -1149,18 +1037,10 @@ server.tool(
 );
 
 server.tool(
-  "expowiz_get_agent_skills",
+  "tezi_get_agent_skills",
   "Get all learned skills for a specific agent. Useful for understanding what patterns an agent knows.",
   {
-    type: "object",
-    properties: {
-      agentName: { 
-        type: "string",
-        enum: ["qa_engineer", "architect", "developer", "debugger", "integration_specialist", "designer"],
-        description: "Agent name" 
-      }
-    },
-    required: ["agentName"]
+    agentName: z.enum(["qa_engineer", "architect", "developer", "debugger", "integration_specialist", "designer"]).describe("Agent name")
   },
   async (params: any) => {
     try {
@@ -1193,6 +1073,6 @@ server.connect(transport).catch((error) => {
   process.exit(1);
 });
 
-console.error("ExpoWiz Agents MCP Server v2.0 running...");
+console.error("Tezi Web Dev MCP Server v2.0 running...");
 console.error("Available agents: qa_engineer, architect, developer, debugger, integration_specialist, designer, orchestrator");
 console.error(`Database: ${CONFIG.dbPath}`);

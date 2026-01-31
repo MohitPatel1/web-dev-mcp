@@ -1,4 +1,4 @@
-# ExpoWiz Agents MCP 🤖
+# Tezi Web Dev MCP 🤖
 
 > An autonomous AI agent team for building complete features in your applications
 
@@ -35,9 +35,9 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "expowiz-agents": {
+    "tezi-web-dev": {
       "command": "node",
-      "args": ["/path/to/expowiz-agents-mcp/dist/index.js"],
+      "args": ["/path/to/tezi-web-dev-mcp/dist/index.js"],
       "env": {
         "ANTHROPIC_API_KEY": "sk-ant-your-key"
       }
@@ -53,7 +53,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ### 4. Use It!
 In Claude Code:
 ```
-Use expowiz_orchestrator to build a todo app with offline support
+Use tezi_orchestrator to build a todo app with offline support
 ```
 
 **That's it!** The team will design, build, and test your feature autonomously.
@@ -62,7 +62,7 @@ Use expowiz_orchestrator to build a todo app with offline support
 
 ### Build Complete Features
 ```
-Use expowiz_orchestrator to build a lead management system with:
+Use tezi_orchestrator to build a lead management system with:
 - Form with image capture
 - Offline storage in IndexedDB
 - Auto-sync when online
@@ -78,7 +78,7 @@ The orchestrator will:
 
 ### Fix Bugs
 ```
-Use expowiz_debugger to investigate:
+Use tezi_debugger to investigate:
 Symptom: Form saves locally but won't sync to server
 Error: "Sync failed" in console
 Context: Only happens after device sleeps
@@ -92,7 +92,7 @@ The debugger will:
 
 ### Design Beautiful UIs
 ```
-Use expowiz_designer to create a dashboard with:
+Use tezi_designer to create a dashboard with:
 - Sidebar navigation
 - Metrics cards
 - Data table
@@ -103,7 +103,7 @@ Use expowiz_designer to create a dashboard with:
 
 ### Integrate APIs
 ```
-Use expowiz_integration_specialist to integrate Claude API with:
+Use tezi_integration_specialist to integrate Claude API with:
 - Streaming responses
 - Retry logic (exponential backoff)
 - Rate limiting
@@ -114,21 +114,21 @@ Use expowiz_integration_specialist to integrate Claude API with:
 ## 🛠️ Available Tools
 
 ### Individual Agents
-- `expowiz_qa_engineer` - Testing & quality assurance
-- `expowiz_architect` - System design & architecture
-- `expowiz_developer` - Code implementation
-- `expowiz_debugger` - Bug investigation
-- `expowiz_integration_specialist` - API integration
-- `expowiz_designer` - UI/UX design
+- `tezi_qa_engineer` - Testing & quality assurance
+- `tezi_architect` - System design & architecture
+- `tezi_developer` - Code implementation
+- `tezi_debugger` - Bug investigation
+- `tezi_integration_specialist` - API integration
+- `tezi_designer` - UI/UX design
 
 ### Orchestration
-- `expowiz_orchestrator` - ⭐ Automatic multi-agent workflows
-- `expowiz_execute_workflow` - Custom workflow execution
+- `tezi_orchestrator` - ⭐ Automatic multi-agent workflows
+- `tezi_execute_workflow` - Custom workflow execution
 
 ### Memory
-- `expowiz_store_skill` - Teach agents new patterns
-- `expowiz_get_workflow_history` - View execution history
-- `expowiz_get_agent_skills` - See learned skills
+- `tezi_store_skill` - Teach agents new patterns
+- `tezi_get_workflow_history` - View execution history
+- `tezi_get_agent_skills` - See learned skills
 
 ## 🧠 How It Works
 
@@ -170,14 +170,14 @@ This means they **improve over time** by learning from successful solutions.
 ## 📚 Documentation
 
 - [**Quick Start Guide**](QUICK_START.md) - Get running in 5 minutes
-- [**Complete Guide**](EXPOWIZ_MCP_GUIDE.md) - Full documentation
+- [**Complete Guide**](TEZI_WEB_DEV_MCP_GUIDE.md) - Full documentation
 - [**Improvements Summary**](IMPROVEMENTS_SUMMARY.md) - What's new
 
 ## 💡 Example Workflows
 
 ### New Feature: "Build a Notes App"
 ```
-Use expowiz_orchestrator to build a notes app with:
+Use tezi_orchestrator to build a notes app with:
 - Rich text editor
 - Auto-save to IndexedDB
 - Sync to server when online
@@ -194,7 +194,7 @@ Use expowiz_orchestrator to build a notes app with:
 
 ### Bug Fix: "Forms Don't Submit"
 ```
-Use expowiz_debugger to investigate:
+Use tezi_debugger to investigate:
 Symptoms: Form submission button does nothing
 Error: No console errors
 Context: Started after adding validation
@@ -208,7 +208,7 @@ Context: Started after adding validation
 
 ### Integration: "Add AI Image Analysis"
 ```
-Use expowiz_integration_specialist to integrate Claude vision API to:
+Use tezi_integration_specialist to integrate Claude vision API to:
 - Analyze uploaded images
 - Extract text from receipts  
 - Categorize product photos
@@ -224,7 +224,7 @@ Use expowiz_integration_specialist to integrate Claude vision API to:
 ## 🎨 Best Practices
 
 ### ✅ DO
-- Use `expowiz_orchestrator` for complete features
+- Use `tezi_orchestrator` for complete features
 - Provide detailed requirements
 - Let agents use tools automatically
 - Store successful patterns as skills
@@ -288,7 +288,7 @@ MIT License - See LICENSE file
 - Only one instance can run at a time
 - Restart Claude Code
 
-See [Complete Guide](EXPOWIZ_MCP_GUIDE.md) for more troubleshooting.
+See [Complete Guide](TEZI_WEB_DEV_MCP_GUIDE.md) for more troubleshooting.
 
 ## 🌟 Examples
 
@@ -315,6 +315,6 @@ Built with:
 
 **Ready to try it?** See [Quick Start Guide](QUICK_START.md)
 
-**Questions?** See [Complete Guide](EXPOWIZ_MCP_GUIDE.md)
+**Questions?** See [Complete Guide](TEZI_WEB_DEV_MCP_GUIDE.md)
 
 **Want details?** See [Improvements Summary](IMPROVEMENTS_SUMMARY.md)

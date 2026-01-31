@@ -1,5 +1,5 @@
 {
-  "name": "expowiz-agents-mcp",
+  "name": "tezi-web-dev-mcp",
   "version": "2.0.0",
   "description": "Multi-agent MCP server for autonomous feature development with specialized AI agents",
   "main": "dist/index.js",

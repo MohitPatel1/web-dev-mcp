@@ -4,7 +4,7 @@
 
 ### 1. Clone and Install
 ```bash
-cd expowiz-agents-mcp
+cd tezi-web-dev-mcp
 npm install
 ```
 
@@ -30,9 +30,9 @@ Add this configuration:
 ```json
 {
   "mcpServers": {
-    "expowiz-agents": {
+    "tezi-web-dev": {
       "command": "node",
-      "args": ["/full/path/to/expowiz-agents-mcp/dist/index.js"],
+      "args": ["/full/path/to/tezi-web-dev-mcp/dist/index.js"],
       "env": {
         "ANTHROPIC_API_KEY": "sk-ant-your-key-here"
       }
@@ -56,14 +56,14 @@ In Claude Code, type:
 What MCP tools are available?
 ```
 
-You should see all `expowiz_*` tools listed.
+You should see all `tezi_*` tools listed.
 
 ## Your First Feature (2 minutes)
 
 Try this in Claude Code:
 
 ```
-Use the expowiz_orchestrator tool to build a simple task list component with:
+Use the tezi_orchestrator tool to build a simple task list component with:
 - Add task input
 - Task list display  
 - Mark complete/incomplete
@@ -80,19 +80,19 @@ The orchestrator will:
 
 ### Build a Complete Feature
 ```
-Use expowiz_orchestrator to build [your feature description]
+Use tezi_orchestrator to build [your feature description]
 ```
 
 ### Get a Single Agent to Work
 ```
-Use expowiz_developer to implement [specific task]
-Use expowiz_qa_engineer to test [specific functionality]
-Use expowiz_debugger to investigate [specific bug]
+Use tezi_developer to implement [specific task]
+Use tezi_qa_engineer to test [specific functionality]
+Use tezi_debugger to investigate [specific bug]
 ```
 
 ### Execute Custom Workflow
 ```
-Use expowiz_execute_workflow with steps:
+Use tezi_execute_workflow with steps:
 [
   {"agent": "designer", "task": "..."},
   {"agent": "developer", "task": "..."},
@@ -102,7 +102,7 @@ Use expowiz_execute_workflow with steps:
 
 ### Teach an Agent
 ```
-Use expowiz_store_skill:
+Use tezi_store_skill:
 agentName: "developer"
 skillName: "custom-hook-pattern"  
 code: "..."
@@ -113,7 +113,7 @@ description: "..."
 
 ### New Feature
 ```
-Use expowiz_orchestrator to build an offline-first note-taking app with:
+Use tezi_orchestrator to build an offline-first note-taking app with:
 - Rich text editor
 - Auto-save to IndexedDB
 - Sync to server when online
@@ -123,7 +123,7 @@ Use expowiz_orchestrator to build an offline-first note-taking app with:
 
 ### Bug Fix
 ```
-Use expowiz_debugger to investigate:
+Use tezi_debugger to investigate:
 Symptom: Form submission fails intermittently
 Error: "Network request failed" but network is working
 Context: Only happens after user has been idle for 5+ minutes
@@ -131,7 +131,7 @@ Context: Only happens after user has been idle for 5+ minutes
 
 ### Integration
 ```
-Use expowiz_integration_specialist to integrate Claude API with:
+Use tezi_integration_specialist to integrate Claude API with:
 - Streaming responses
 - Error handling with retries
 - Rate limiting (20 requests/min)
@@ -141,7 +141,7 @@ Use expowiz_integration_specialist to integrate Claude API with:
 
 ### UI Design
 ```
-Use expowiz_designer to create a modern dashboard with:
+Use tezi_designer to create a modern dashboard with:
 - Sidebar navigation
 - Metrics cards
 - Data table
@@ -195,4 +195,4 @@ Use expowiz_designer to create a modern dashboard with:
 
 ## Need Help?
 
-See the complete guide: `EXPOWIZ_MCP_GUIDE.md`
+See the complete guide: `TEZI_WEB_DEV_MCP_GUIDE.md`

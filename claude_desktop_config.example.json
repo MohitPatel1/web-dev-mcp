@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "expowiz-agents": {
+    "tezi-web-dev": {
       "command": "node",
       "args": [
-        "/absolute/path/to/your/expowiz-agents-mcp/dist/index.js"
+        "/absolute/path/to/your/tezi-web-dev-mcp/dist/index.js"
       ],
       "env": {
         "ANTHROPIC_API_KEY": "sk-ant-your-api-key-here",

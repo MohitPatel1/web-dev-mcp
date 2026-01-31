@@ -1,4 +1,4 @@
-# ExpoWiz Agents MCP Server - Complete Guide
+# Tezi Web Dev MCP Server - Complete Guide
 
 ## Overview
 
@@ -66,7 +66,7 @@ export AGENT_DB_PATH="./agent-memory.db"  # Default: ./agent-memory.db
 
 ```bash
 # If using TypeScript
-npx tsc expowiz-agents-mcp-improved.ts --outDir dist
+npx tsc tezi-web-dev-mcp.ts --outDir dist
 # Or compile with your build tool
 ```
 
@@ -77,9 +77,9 @@ Add to your Claude Code MCP configuration (`~/Library/Application Support/Claude
 ```json
 {
   "mcpServers": {
-    "expowiz-agents": {
+    "tezi-web-dev": {
       "command": "node",
-      "args": ["/path/to/your/dist/expowiz-agents-mcp-improved.js"],
+      "args": ["/path/to/your/dist/tezi-web-dev-mcp.js"],
       "env": {
         "ANTHROPIC_API_KEY": "your-api-key-here"
       }
@@ -99,13 +99,13 @@ Add to your Claude Code MCP configuration (`~/Library/Application Support/Claude
 ### Example 1: Simple Agent Task
 
 ```
-Use the expowiz_developer tool to implement a React component for displaying lead cards
+Use the tezi_developer tool to implement a React component for displaying lead cards
 ```
 
 ### Example 2: Orchestrated Feature Development
 
 ```
-Use the expowiz_orchestrator tool to build a complete offline-first lead management feature with:
+Use the tezi_orchestrator tool to build a complete offline-first lead management feature with:
 - Lead form with image capture
 - Offline storage using IndexedDB
 - Automatic sync when online
@@ -122,7 +122,7 @@ The orchestrator will:
 ### Example 3: Bug Investigation and Fix
 
 ```
-Use the expowiz_debugger tool to investigate why leads aren't syncing after coming back online.
+Use the tezi_debugger tool to investigate why leads aren't syncing after coming back online.
 
 Symptoms: 
 - Leads saved offline appear in IndexedDB
@@ -133,13 +133,13 @@ Symptoms:
 
 Then follow up with:
 ```
-Use the expowiz_developer tool to implement the fix recommended by the debugger
+Use the tezi_developer tool to implement the fix recommended by the debugger
 ```
 
 ### Example 4: Custom Workflow
 
 ```
-Use the expowiz_execute_workflow tool with these steps:
+Use the tezi_execute_workflow tool with these steps:
 [
   {
     "agent": "designer",
@@ -163,7 +163,7 @@ Use the expowiz_execute_workflow tool with these steps:
 ### Example 5: Teaching an Agent a New Pattern
 
 ```
-Use the expowiz_store_skill tool to teach the developer agent a new pattern:
+Use the tezi_store_skill tool to teach the developer agent a new pattern:
 
 agentName: "developer"
 skillName: "indexeddb-transaction-wrapper"
@@ -175,23 +175,23 @@ description: "Safe IndexedDB transaction wrapper with automatic retry on failure
 
 ### Individual Agent Tools
 
-- `expowiz_qa_engineer` - For testing tasks
-- `expowiz_architect` - For architecture and design decisions
-- `expowiz_developer` - For implementation
-- `expowiz_debugger` - For debugging
-- `expowiz_integration_specialist` - For API integrations
-- `expowiz_designer` - For UI/UX design
+- `tezi_qa_engineer` - For testing tasks
+- `tezi_architect` - For architecture and design decisions
+- `tezi_developer` - For implementation
+- `tezi_debugger` - For debugging
+- `tezi_integration_specialist` - For API integrations
+- `tezi_designer` - For UI/UX design
 
 ### Workflow Tools
 
-- `expowiz_orchestrator` - Automatically plan and execute multi-agent workflows
-- `expowiz_execute_workflow` - Execute custom workflow with specific steps
+- `tezi_orchestrator` - Automatically plan and execute multi-agent workflows
+- `tezi_execute_workflow` - Execute custom workflow with specific steps
 
 ### Memory Tools
 
-- `expowiz_store_skill` - Store learned patterns for agents
-- `expowiz_get_workflow_history` - View execution history
-- `expowiz_get_agent_skills` - View agent's learned skills
+- `tezi_store_skill` - Store learned patterns for agents
+- `tezi_get_workflow_history` - View execution history
+- `tezi_get_agent_skills` - View agent's learned skills
 
 ## Best Practices
 
@@ -207,7 +207,7 @@ Instead of manually coordinating agents, use the orchestrator:
 4. Call qa_engineer
 
 ✅ Use orchestrator (do this):
-Use expowiz_orchestrator to build [complete feature description]
+Use tezi_orchestrator to build [complete feature description]
 ```
 
 ### 2. Provide Complete Context
@@ -237,7 +237,7 @@ When an agent creates a particularly good pattern, store it as a skill:
 
 ```
 After developer creates excellent error handling:
-Use expowiz_store_skill to save this error handling pattern for future use
+Use tezi_store_skill to save this error handling pattern for future use
 ```
 
 ### 5. Review Workflow History
@@ -245,7 +245,7 @@ Use expowiz_store_skill to save this error handling pattern for future use
 For complex workflows, review the history to understand what happened:
 
 ```
-Use expowiz_get_workflow_history with workflowId: wf_1234567890
+Use tezi_get_workflow_history with workflowId: wf_1234567890
 ```
 
 ## Typical Workflows
@@ -351,10 +351,10 @@ Use: "Build user authentication feature"
 
 **Solution**: Check the workflow history to see where it failed:
 ```
-Use expowiz_get_workflow_history with the workflowId
+Use tezi_get_workflow_history with the workflowId
 ```
 
-Then fix the issue and resume from that step using `expowiz_execute_workflow`.
+Then fix the issue and resume from that step using `tezi_execute_workflow`.
 
 ## Performance Considerations
 
@@ -411,6 +411,6 @@ To add a new agent:
 ## Support
 
 For issues or questions:
-- Check workflow history: `expowiz_get_workflow_history`
-- Review agent skills: `expowiz_get_agent_skills`
+- Check workflow history: `tezi_get_workflow_history`
+- Review agent skills: `tezi_get_agent_skills`
 - File issues on your repository
