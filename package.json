@@ -1,0 +1,37 @@
+{
+  "name": "expowiz-agents-mcp",
+  "version": "2.0.0",
+  "description": "Multi-agent MCP server for autonomous feature development with specialized AI agents",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist agent-memory.db",
+    "reset-memory": "rm -f agent-memory.db"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "autonomous",
+    "development",
+    "testing",
+    "architecture"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "better-sqlite3": "^11.8.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

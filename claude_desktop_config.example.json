@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "expowiz-agents": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/your/expowiz-agents-mcp/dist/index.js"
+      ],
+      "env": {
+        "ANTHROPIC_API_KEY": "sk-ant-your-api-key-here",
+        "AGENT_DB_PATH": "/absolute/path/to/agent-memory.db"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp-server"],
+      "env": {}
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/your/project"],
+      "env": {}
+    }
+  }
+}
